@@ -1,0 +1,72 @@
+GET http://localhost:4004/odata/v4/relationship-srv/HeaderSet 
+
+###
+GET http://localhost:4004/odata/v4/relationship-srv/HeaderSet?$filter=name eq 'Order B'
+
+###
+POST http://localhost:4004/odata/v4/relationship-srv/HeaderSet
+Content-Type: application/json
+
+{   
+    "ID": "11111111-1111-1111-1111-111111111113",
+    "name": "test"
+}
+
+###
+GET http://localhost:4004/odata/v4/relationship-srv/HeaderSet(ID='11111111-1111-1111-1111-111111111111',name='B') 
+###
+GET http://localhost:4004/odata/v4/relationship-srv/ItemSet
+
+###
+GET http://localhost:4004/odata/v4/relationship-srv/SaleHeaderSet
+
+###
+GET http://localhost:4004/odata/v4/relationship-srv/SaleItemSet
+
+### 
+POST http://localhost:4004/odata/v4/relationship-srv/SaleHeaderSet
+Content-Type: application/json
+
+{    
+    "name": "New Sale order 5",
+    "sale_item_details_cm": [
+        {
+            "name": "Item Dog",
+            "quantity": 145
+        },
+        {
+            "name": "Item Cat",
+            "quantity": 113   
+        },
+        {
+            "name": "Item Mouse",
+            "quantity": 455
+        }
+    ]
+}
+
+###
+DELETE http://localhost:4004/odata/v4/relationship-srv/SaleHeaderSet('11111111-1111-1111-1111-111111111111')
+
+###
+DELETE  http://localhost:4004/odata/v4/relationship-srv/HeaderSet('11111111-1111-1111-1111-111111111111')
+
+###
+DELETE  http://localhost:4004/odata/v4/relationship-srv/HeaderSet/ItemSet('22222222-2222-2222-2222-222222222222')
+
+###
+GET http://localhost:4004/odata/v4/relationship-srv/SoSet
+###
+POST http://localhost:4004/odata/v4/relationship-srv/SoSet
+Content-Type: application/json
+
+{
+    "name": "SO 114"
+}
+###
+PUT http://localhost:4004/odata/v4/relationship-srv/SoSet('7287f4d2-da33-46a0-94b2-27d54d783ee9')
+Content-Type: application/json
+
+{
+    "name": "SO 200"
+}
